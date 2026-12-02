@@ -1,4 +1,3 @@
-
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -49,6 +48,8 @@ public class SimulationView extends Application {
             new Slider(0.5, 5, 1);
 
     private VBox configurationPanel;
+    private StatisticsView statisticsView;
+    private PassengerAnimation passengerAnimation;
 
     @Override
     public void start(Stage stage) {
@@ -168,6 +169,12 @@ public class SimulationView extends Application {
                 serviceGrid,
                 statusLabel
         );
+
+        statisticsView = new StatisticsView();
+        dashboard.getChildren().add(statisticsView);
+
+        passengerAnimation = new PassengerAnimation();
+        dashboard.getChildren().add(passengerAnimation);
 
         // SCROLLABLE DASHBOARD
 
@@ -583,6 +590,11 @@ public class SimulationView extends Application {
     // UPDATE LIVE DASHBOARD
 
     private void updateDashboard() {
+        statisticsView.update(
+                controller.getEngine(),
+                controller.getMetrics()
+        );
+        passengerAnimation.update(controller.getEngine());
 
         timeLabel.setText(
                 String.format(
