@@ -1,4 +1,7 @@
 
+import java.io.IOException;
+import java.nio.file.Path;
+
 /**
  * Starts the airport simulation and displays final results.
  */
@@ -23,6 +26,28 @@ public class Main {
 
         while (!engine.isFinished()) {
             metrics.step(engine);
+        }
+
+        // Save simulation results automatically
+        try {
+            SimulationResults results =
+                    new SimulationResults(engine, metrics);
+
+            boolean saved = results.saveToCsv(
+                    Path.of("results/simulation_results.csv"));
+
+            if (saved) {
+                System.out.println(
+                        "Simulation results saved successfully.");
+            } else {
+                System.out.println(
+                        "Duplicate results were not saved.");
+            }
+
+        } catch (IOException e) {
+            System.err.println(
+                    "Could not save simulation results: "
+                            + e.getMessage());
         }
 
         System.out.println("\n--- Final Results ---");
