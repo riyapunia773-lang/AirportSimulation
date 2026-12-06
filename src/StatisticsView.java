@@ -5,7 +5,10 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
-
+/**
+ * Displays simulation statistics and performance charts
+ * in the JavaFX graphical user interface.
+ */
 public class StatisticsView extends VBox {
 
     private final Label waitingTime = new Label();

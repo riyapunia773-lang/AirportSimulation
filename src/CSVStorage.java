@@ -3,7 +3,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 /**
- * Saves simulation results in a CSV file.
+ * Stores simulation time and completed passenger counts in a CSV file.
  */
 public class CSVStorage {
 

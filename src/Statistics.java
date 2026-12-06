@@ -1,3 +1,8 @@
+
+/**
+ * Calculates and provides statistical results for the airport simulation,
+ * including average waiting time, average service time and throughput.
+ */
 public class Statistics {
 
     private final SimulationEngine engine;
