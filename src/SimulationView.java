@@ -8,6 +8,9 @@ import javafx.scene.layout.*;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+import java.nio.file.Path;
+
 /**
  * JavaFX graphical user interface for the airport simulation.
  */
@@ -15,6 +18,8 @@ public class SimulationView extends Application {
 
     private final SimulationController controller =
             new SimulationController();
+
+    private boolean resultsSaved = false;
 
     private final String[] serviceNames = {
             "Self Check-in Kiosk",
@@ -215,7 +220,6 @@ public class SimulationView extends Application {
         );
 
         // RESPONSIVE WINDOW SIZE
-        // Leave 5% space on all four sides.
 
         Rectangle2D screen =
                 Screen.getPrimary().getVisualBounds();
@@ -573,6 +577,9 @@ public class SimulationView extends Application {
 
             config.validate();
 
+            // Allow automatic saving for the new simulation
+            resultsSaved = false;
+
             controller.startSimulation(config);
 
         } catch (NumberFormatException exception) {
@@ -590,10 +597,12 @@ public class SimulationView extends Application {
     // UPDATE LIVE DASHBOARD
 
     private void updateDashboard() {
+
         statisticsView.update(
                 controller.getEngine(),
                 controller.getMetrics()
         );
+
         passengerAnimation.update(controller.getEngine());
 
         timeLabel.setText(
@@ -686,6 +695,54 @@ public class SimulationView extends Application {
                     "-fx-font-weight: bold;" +
                             "-fx-text-fill: #17324d;"
             );
+        }
+
+        // AUTOMATIC CSV RESULTS SAVING
+
+        if (controller.isFinished() && !resultsSaved) {
+
+            resultsSaved = true;
+
+            try {
+
+                SimulationResults results =
+                        new SimulationResults(
+                                controller.getEngine(),
+                                controller.getMetrics()
+                        );
+
+                boolean saved = results.saveToCsv(
+                        Path.of("results/simulation_results.csv")
+                );
+
+                if (saved) {
+
+                    statusLabel.setText(
+                            "Status: Completed - Results Saved"
+                    );
+
+                    System.out.println(
+                            "GUI simulation results saved successfully."
+                    );
+
+                } else {
+
+                    System.out.println(
+                            "Duplicate results were not saved."
+                    );
+                }
+
+            } catch (IOException exception) {
+
+                statusLabel.setText(
+                        "Status: Completed - CSV Saving Failed"
+                );
+
+                System.err.println(
+                        "Could not save GUI simulation results: "
+                                + exception.getMessage()
+                );
+            }
         }
     }
 
