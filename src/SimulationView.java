@@ -1,3 +1,4 @@
+
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -13,14 +14,19 @@ import java.nio.file.Path;
 
 /**
  * JavaFX graphical user interface for the airport simulation.
+ * Provides configurable simulation parameters, live monitoring,
+ * execution controls, statistics, passenger animation and CSV saving.
  */
 public class SimulationView extends Application {
 
+    /** Controller connecting the graphical interface to the backend. */
     private final SimulationController controller =
             new SimulationController();
 
+    /** Indicates whether saving has been attempted for the current run. */
     private boolean resultsSaved = false;
 
+    /** Names of the four airport service points. */
     private final String[] serviceNames = {
             "Self Check-in Kiosk",
             "Check-in Counter",
@@ -28,34 +34,65 @@ public class SimulationView extends Application {
             "Security Check"
     };
 
+    /** Input field for the total number of passengers. */
     private final TextField passengerCount =
             new TextField("20");
 
+    /** Input field for the probability of passengers having baggage. */
     private final TextField baggageProbability =
             new TextField("0.5");
 
+    /** Distribution inputs for arrivals and the four service points. */
     private final DistributionInput[] distributions =
             new DistributionInput[5];
 
+    /** Labels displaying the queue length at each service point. */
     private final Label[] queueLabels = new Label[4];
+
+    /** Labels displaying the busy or available service status. */
     private final Label[] serviceLabels = new Label[4];
+
+    /** Labels displaying the number of passengers served. */
     private final Label[] servedLabels = new Label[4];
 
+    /** Label displaying the current simulated time. */
     private final Label timeLabel = new Label("0.0 min");
+
+    /** Label displaying the number of completed passengers. */
     private final Label completedLabel = new Label("0");
+
+    /** Label displaying the current simulation status. */
     private final Label statusLabel = new Label("Ready");
 
+    /** Button used to start a new simulation. */
     private final Button startButton = new Button("Start");
+
+    /** Button used to stop simulation execution. */
     private final Button stopButton = new Button("Stop");
+
+    /** Button used to reset the simulation. */
     private final Button resetButton = new Button("Reset");
 
+    /** Slider controlling playback speed from 0.5x to 5x. */
     private final Slider speedSlider =
             new Slider(0.5, 5, 1);
 
+    /** Panel containing configurable simulation parameters. */
     private VBox configurationPanel;
+
+    /** Component displaying simulation statistics and charts. */
     private StatisticsView statisticsView;
+
+    /** Component visualizing passenger movement and service activity. */
     private PassengerAnimation passengerAnimation;
 
+    /**
+     * Initializes and displays the JavaFX application window.
+     * Creates the configuration panel, dashboard, statistics,
+     * passenger animation and simulation controls.
+     *
+     * @param stage primary JavaFX application stage
+     */
     @Override
     public void start(Stage stage) {
 
@@ -255,8 +292,12 @@ public class SimulationView extends Application {
         stage.show();
     }
 
-    // CONFIGURATION INPUTS
-
+    /**
+     * Creates the configuration panel containing passenger count,
+     * baggage probability and configurable time distributions.
+     *
+     * @return configuration panel containing all input controls
+     */
     private VBox createConfigurationPanel() {
 
         VBox panel = new VBox(8);
@@ -313,8 +354,13 @@ public class SimulationView extends Application {
         return panel;
     }
 
-    // SUMMARY CARDS
-
+    /**
+     * Creates a dashboard summary card with a heading and value.
+     *
+     * @param heading title displayed on the summary card
+     * @param value label containing the current measurement
+     * @return styled summary card
+     */
     private VBox createSummaryCard(
             String heading, Label value) {
 
@@ -344,8 +390,13 @@ public class SimulationView extends Application {
         return card;
     }
 
-    // SERVICE POINT CARDS
-
+    /**
+     * Creates a service point card displaying its name,
+     * queue length, availability and served passenger count.
+     *
+     * @param point service point index from 0 to 3
+     * @return styled service point card
+     */
     private VBox createServiceCard(int point) {
 
         Label name = new Label(serviceNames[point]);
@@ -390,8 +441,12 @@ public class SimulationView extends Application {
         return card;
     }
 
-    // START, STOP, RESET AND SPEED CONTROLS
-
+    /**
+     * Creates the Start, Stop and Reset buttons together
+     * with the runtime simulation speed slider.
+     *
+     * @return panel containing the simulation execution controls
+     */
     private FlowPane createControls() {
 
         startButton.setStyle(
@@ -487,8 +542,12 @@ public class SimulationView extends Application {
         return controls;
     }
 
-    // READ INPUTS AND START SIMULATION
-
+    /**
+     * Reads user input and creates the simulation configuration.
+     * Validates passenger count, baggage probability and distribution
+     * parameters before starting the simulation through the controller.
+     * Displays an error dialog if the input is invalid.
+     */
     private void startSimulation() {
 
         try {
@@ -594,8 +653,12 @@ public class SimulationView extends Application {
         }
     }
 
-    // UPDATE LIVE DASHBOARD
-
+    /**
+     * Refreshes the dashboard using the current simulation state.
+     * Updates time, completed passengers, service point information,
+     * statistics, animation and execution controls.
+     * Attempts to save completed simulation results to a CSV file.
+     */
     private void updateDashboard() {
 
         statisticsView.update(
@@ -746,8 +809,11 @@ public class SimulationView extends Application {
         }
     }
 
-    // INPUT VALIDATION ERROR
-
+    /**
+     * Displays an error dialog for invalid simulation parameters.
+     *
+     * @param message error message displayed to the user
+     */
     private void showError(String message) {
 
         Alert alert = new Alert(
@@ -765,30 +831,54 @@ public class SimulationView extends Application {
         alert.showAndWait();
     }
 
-    // DISTRIBUTION INPUT COMPONENT
-
+    /**
+     * Reusable graphical component for configuring time distributions.
+     * Supports uniform, constant and exponential distributions
+     * and displays the corresponding parameter input fields.
+     */
     private static class DistributionInput extends VBox {
 
+        /** Dropdown used to select the distribution type. */
         private final ComboBox<String> type =
                 new ComboBox<>();
 
+        /** Input field for minimum, fixed or mean time. */
         private final TextField first =
                 new TextField();
 
+        /** Input field for maximum uniform distribution time. */
         private final TextField second =
                 new TextField();
 
+        /** Label describing the first distribution parameter. */
         private final Label firstLabel =
                 new Label();
 
+        /** Label describing the second distribution parameter. */
         private final Label secondLabel =
                 new Label();
 
+        /** Default minimum uniform distribution time in minutes. */
         private final int min;
+
+        /** Default maximum uniform distribution time in minutes. */
         private final int max;
+
+        /** Default constant distribution time in minutes. */
         private final int constant;
+
+        /** Default exponential distribution mean in minutes. */
         private final double mean;
 
+        /**
+         * Creates a distribution input component with default values.
+         *
+         * @param name name of the arrival or service process
+         * @param min default minimum uniform time
+         * @param max default maximum uniform time
+         * @param constant default fixed time
+         * @param mean default exponential mean time
+         */
         DistributionInput(
                 String name,
                 int min,
@@ -835,6 +925,10 @@ public class SimulationView extends Application {
             updateFields();
         }
 
+        /**
+         * Updates the parameter labels, visibility and default
+         * values according to the selected distribution type.
+         */
         private void updateFields() {
 
             boolean uniform =
@@ -894,11 +988,22 @@ public class SimulationView extends Application {
             }
         }
 
+        /**
+         * Returns the selected distribution type.
+         *
+         * @return selected distribution name
+         */
         String getType() {
 
             return type.getValue();
         }
 
+        /**
+         * Reads the first parameter as an integer.
+         *
+         * @return integer value of the first parameter
+         * @throws NumberFormatException if the input is not a valid integer
+         */
         int getFirstInt() {
 
             return Integer.parseInt(
@@ -906,6 +1011,12 @@ public class SimulationView extends Application {
             );
         }
 
+        /**
+         * Reads the second parameter as an integer.
+         *
+         * @return integer value of the second parameter
+         * @throws NumberFormatException if the input is not a valid integer
+         */
         int getSecondInt() {
 
             return Integer.parseInt(
@@ -913,6 +1024,12 @@ public class SimulationView extends Application {
             );
         }
 
+        /**
+         * Reads the first parameter as a decimal number.
+         *
+         * @return decimal value of the first parameter
+         * @throws NumberFormatException if the input is not a valid number
+         */
         double getFirstDouble() {
 
             return Double.parseDouble(
@@ -921,6 +1038,11 @@ public class SimulationView extends Application {
         }
     }
 
+    /**
+     * Launches the JavaFX airport simulation application.
+     *
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
 
         launch(args);
