@@ -62,7 +62,7 @@ The detailed CSV file contains information about:
 - Busy time
 - Average waiting time
 
-Automatic CSV saving through the console version has been tested successfully. Saving results directly from the graphical interface still needs to be verified.
+Automatic CSV saving has been tested successfully in both the console version and the graphical interface. The results are saved in the results/simulation_results.csv file when the simulation finishes successfully.
 
 ## 6. Basic Testing
 
@@ -92,6 +92,21 @@ The simulation was completed successfully at 5.0x speed.
 The charts showed that the security check had the highest utilization during this run.
 
 A separate test was performed by running `Main.java`. In that run, 20 passengers completed the simulation in 121 minutes, and the detailed CSV file was created successfully.
+
+### Automatic CSV Saving Test
+
+An additional GUI test was performed after integrating automatic CSV result saving.
+
+| Measurement | Result |
+|---|---|
+| Completed passengers | 20 |
+| Simulation time | 127 minutes |
+| Average waiting time | 36.70 minutes |
+| Average service time | 11.30 minutes |
+| Throughput | 9.45 passengers/hour |
+| Automatic CSV saving | Successful |
+
+The application displayed "Completed - Results Saved". The CSV file was created automatically, and the saved values matched the simulation results.
 
 These results are examples from actual test runs. Results may change between simulations.
 

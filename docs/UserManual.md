@@ -127,6 +127,8 @@ The results may be different in another run because the simulation uses random v
 
 The project includes basic CSV storage and detailed simulation result storage.
 
+To save results using the graphical interface, start the simulation and let it finish. When the status shows "Completed - Results Saved", open the results folder to view the CSV file. You do not need to run Main.java separately.
+
 To save detailed results using the console version:
 
 1. Open the `src` folder in IntelliJ IDEA.
@@ -145,17 +147,18 @@ During a separate console test, 20 passengers completed the simulation in 121 mi
 
 The CSV file can be viewed using IntelliJ IDEA, Microsoft Excel or a text editor.
 
-Automatic CSV saving from the graphical interface has not yet been verified.
+The simulation results are saved automatically when the simulation finishes in the graphical interface. The status shows "Completed - Results Saved" when the data is saved successfully.
+
+During testing, 20 passengers completed the simulation in 127 minutes. The CSV file was created automatically, and the saved values matched the results shown in the application.
 
 ## 12. Troubleshooting
-
 | Problem | Possible solution |
 |---|---|
 | Maven command is not recognized | Use the Maven panel in IntelliJ IDEA. |
 | Application does not start | Check the Java SDK and reload Maven dependencies. |
 | Invalid simulation settings | Check the input values before starting. |
 | Simulation runs slowly | Increase the simulation speed. |
-| CSV file is missing | Run Main.java and check the results folder. |
+| CSV file is missing | Make sure the simulation has finished successfully and check the results folder. |
 
 ## 13. Conclusion
 
@@ -186,3 +189,15 @@ The statistics and charts show the performance of the airport service points.
 The airport layout shows the passenger routes and service points.
 
 ![Airport Animation](screenshots/airport-animation.png)
+
+### 14.5 Automatic CSV Saving
+
+The simulation completed with 20 passengers in 127 minutes. The status "Completed - Results Saved" confirms that the results were saved successfully.
+
+![Automatic CSV Saving](screenshots/gui-results-saved.png)
+
+### 14.6 Saved CSV Results
+
+The generated CSV file contains the simulation results and detailed service point statistics. The saved simulation time and completed passenger count match the GUI results.
+
+![Saved CSV Results](screenshots/csv-results.png)
